@@ -6,12 +6,9 @@
   <title>Photo Exif Share</title>
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="manifest.json">
-  <!-- iOS Safari PWA対応 -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="apple-touch-icon" href="icon.png">
-  <!-- Exif読み取りライブラリ (exifr) -->
-  <script src="https://jsdelivr.net"></script>
 </head>
 <body>
   <div class="container">
@@ -20,24 +17,19 @@
     </header>
 
     <main>
-      <!-- 写真選択ボタン -->
       <label class="file-btn">
         写真を選択する（複数可）
         <input type="file" id="imageInput" accept="image/*" multiple hidden>
       </label>
 
-      <!-- 処理状況の表示 -->
-      <div id="status" class="status"></div>
+      <div id="status" class="status">準備完了</div>
 
-      <!-- 取得したExifテキストの表示・編集エリア -->
       <div id="resultArea" class="result-area hidden">
         <label for="exifText">共有テキスト（1枚目のExif情報）</label>
         <textarea id="exifText" rows="5"></textarea>
 
-        <!-- リサイズ後の画像プレビュー -->
         <div id="previewContainer" class="preview-container"></div>
 
-        <!-- アクションボタン -->
         <div class="actions">
           <button id="copyBtn" class="btn secondary">テキストをコピー</button>
           <button id="shareBtn" class="btn primary">SNSへ共有する</button>
@@ -46,12 +38,8 @@
     </main>
   </div>
 
-  <script src="app.js"></script>
-  <script>
-    // Service Workerの登録（PWA化に必須）
-    //if ('serviceWorker' in navigator) {
-    //  navigator.serviceWorker.register('./sw.js');
-    //}
-  </script>
+  <!-- 画面表示を止めないようbodyの最後で非同期読み込み（バージョン固定で高速化） -->
+  <script src="https://unpkg.com" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
