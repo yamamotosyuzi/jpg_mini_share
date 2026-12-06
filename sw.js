@@ -1,8 +1,14 @@
-self.addEventListener("install", (event) => {
+// 既存のService Workerを解除してSafariの読み込み詰まりを解消する
+self.addEventListener('install', () => {
   self.skipWaiting();
 });
 
-self.addEventListener("fetch", (event) => {
-  // ネットワーク優先でリクエストを処理
-  event.respondWith(fetch(event.request));
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    self.registration.unregister().then(() => {
+      return self.clients.matchAll();
+    }).then((clients) => {
+      clients.forEach(client => client.navigate(client.url));
+    })
+  );
 });
